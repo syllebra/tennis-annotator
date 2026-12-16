@@ -104,6 +104,7 @@ export function SidePanel() {
   const frame = useStore((s) => s.currentFrame);
   const selection = useStore((s) => s.selection);
   const activeTrajectoryId = useStore((s) => s.activeTrajectoryId);
+  const hideOtherTrajectories = useStore((s) => s.hideOtherTrajectories);
   const wizard = useStore((s) => s.wizard);
   const tool = useStore((s) => s.tool);
   const occlusionStart = useStore((s) => s.occlusionStart);
@@ -406,6 +407,14 @@ export function SidePanel() {
         <div className="panel-title">
           Échanges
           <span className="spacer" />
+          <button
+            className={hideOtherTrajectories ? 'btn tiny on' : 'btn tiny ghost'}
+            onClick={() => store.toggleOtherTrajectories()}
+            disabled={!sequence}
+            title="Masquer les courbes et points des autres échanges sur la vidéo"
+          >
+            {hideOtherTrajectories ? 'afficher les autres' : 'masquer les autres'}
+          </button>
           <button
             className="btn tiny"
             onClick={() => store.newTrajectory()}

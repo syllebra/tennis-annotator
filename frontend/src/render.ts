@@ -9,6 +9,7 @@ export interface StageView {
   frame: number;
   selection: Selection;
   showCourt: boolean;
+  hideOtherTrajectories: boolean;
   wizard: WizardState | null;
   activeTrajectoryId: string | null;
   occlusionStart: number | null;
@@ -160,6 +161,7 @@ export function hitTest(
   if (view.sequence) {
     for (const traj of view.sequence.trajectories) {
       const active = traj.id === view.activeTrajectoryId;
+      if (!active && view.hideOtherTrajectories) continue;
       const segments = active ? segmentView(traj, view.frame) : null;
       for (let i = 0; i < traj.points.length; i++) {
         const p = traj.points[i]!;
@@ -221,6 +223,7 @@ export function drawOverlay(
   if (view.sequence) {
     for (const traj of view.sequence.trajectories) {
       const active = traj.id === view.activeTrajectoryId;
+      if (!active && view.hideOtherTrajectories) continue;
 
       if (!active) {
         const samples = sampleSegment(traj, traj.tStart, traj.tEnd);

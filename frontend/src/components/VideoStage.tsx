@@ -71,6 +71,7 @@ export function VideoStage() {
   const playing = useStore((s) => s.playing);
   const selection = useStore((s) => s.selection);
   const showCourt = useStore((s) => s.showCourt);
+  const hideOtherTrajectories = useStore((s) => s.hideOtherTrajectories);
   const wizard = useStore((s) => s.wizard);
   const activeTrajectoryId = useStore((s) => s.activeTrajectoryId);
   const occlusionStart = useStore((s) => s.occlusionStart);
@@ -86,6 +87,7 @@ export function VideoStage() {
       frame,
       selection,
       showCourt,
+      hideOtherTrajectories,
       wizard,
       activeTrajectoryId,
       occlusionStart,
@@ -198,7 +200,7 @@ export function VideoStage() {
 
   useEffect(() => {
     draw();
-  }, [draw, frame, doc, selection, showCourt, wizard, activeTrajectoryId, occlusionStart, size, playing]);
+  }, [draw, frame, doc, selection, showCourt, hideOtherTrajectories, wizard, activeTrajectoryId, occlusionStart, size, playing]);
 
   useEffect(() => {
     if (!playing) return;

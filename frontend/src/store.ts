@@ -71,6 +71,7 @@ interface AppState {
 
   playing: boolean;
   showCourt: boolean;
+  hideOtherTrajectories: boolean;
   verify: boolean;
   loupeZoom: number;
   loupeFocused: boolean;
@@ -97,6 +98,7 @@ interface AppState {
   setActiveTrajectory: (id: string | null) => void;
   setPlaying: (playing: boolean) => void;
   toggleCourt: () => void;
+  toggleOtherTrajectories: () => void;
   toggleVerify: () => void;
   setLoupeZoom: (zoom: number) => void;
   setLoupeFocused: (focused: boolean) => void;
@@ -292,6 +294,7 @@ export const useStore = create<AppState>((set, get) => {
     busy: null,
     playing: false,
     showCourt: true,
+    hideOtherTrajectories: false,
     verify: false,
     loupeZoom: 10,
     loupeFocused: false,
@@ -459,6 +462,8 @@ export const useStore = create<AppState>((set, get) => {
     setActiveTrajectory: (id) => set({ activeTrajectoryId: id, selection: null }),
     setPlaying: (playing) => set({ playing }),
     toggleCourt: () => set({ showCourt: !get().showCourt }),
+    toggleOtherTrajectories: () =>
+      set({ hideOtherTrajectories: !get().hideOtherTrajectories }),
     toggleVerify: () => set({ verify: !get().verify, playing: false }),
     setLoupeZoom: (zoom) => set({ loupeZoom: Math.min(24, Math.max(4, zoom)) }),
     setLoupeFocused: (focused) => set({ loupeFocused: focused }),

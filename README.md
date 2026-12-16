@@ -96,7 +96,9 @@ une séquence, place le court, annote un trajet, recharge la page et vérifie la
    `◀ pose` / `pose ▶`. À une pose, les 4 points sont listés dans le panneau : en cliquer un le
    sélectionne pour l'ajuster individuellement (glisser sur la vidéo ou croix directionnelle).
    Entre deux poses, le court se déplace en **interpolation linéaire** (aucun dépassement).
-4. **Créer un échange** : **+ nouvel échange** à la frame de la balle.
+4. **Créer un échange** : **+ nouvel échange** à la frame de la balle. Le bouton
+   **masquer les autres** (panneau Échanges) masque sur la vidéo les courbes et points des autres
+   échanges pour annoter celui-ci au calme ; la liste et la timeline restent intactes.
 5. **Annoter** : **+ ancre** puis appuyer sur la balle — une **loupe en place ×10** apparaît sous le
    curseur, glisser pour ajuster au sub-pixel, relâcher pour valider. Même geste avec **+ point de
    passage** entre deux impacts. Les tags d'impact sont des boutons (Main, Raquette, Sol, Filet,
