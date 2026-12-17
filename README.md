@@ -109,9 +109,11 @@ une séquence, place le court, annote un trajet, recharge la page et vérifie la
 Les raccourcis clavier existent pour aller plus vite (`Espace`, `←/→`, `A`, `P`, `1`–`5`, `U`, `V`,
 `Ctrl+Z`…) mais ne sont jamais nécessaires : chaque action a son bouton.
 
-**Zoom** : molette directement sur la timeline (centré sur le curseur), `Maj+molette` pour défiler
-horizontalement, boutons `−` / `+`, **tout** et **séquence** pour recadrer. La loupe a ses propres
-`−` / `+` et son curseur.
+**Timeline** : la règle et la bande de séquence restent fixes en haut. Quand les échanges dépassent
+la hauteur disponible, la zone des lignes **défile verticalement** (molette au-dessus des lignes,
+ou barre de défilement) ; l'échange sélectionné est amené dans la vue. `Ctrl+molette` zoome partout,
+la molette au-dessus de la règle zoome autour du curseur, `Maj+molette` défile horizontalement ;
+boutons `−` / `+`, **tout** et **séquence** pour recadrer. La loupe a ses propres `−` / `+`.
 
 **Lisibilité de l'échange** : le segment en cours d'annotation reste net, les deux segments
 précédents et suivants sont atténués, le reste de l'échange (courbe **et** points) est masqué. On

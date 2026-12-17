@@ -68,22 +68,57 @@ export function Timeline() {
     });
   };
 
-  // molette = zoom autour du curseur, maj+molette = défilement horizontal
+  // Molette : zoom autour du curseur, sauf sur les lignes d'échanges quand
+  // elles débordent (défilement vertical) ; Ctrl+molette zoome partout,
+  // Maj+molette fait défiler horizontalement.
   useEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
     const onWheel = (event: WheelEvent) => {
-      if (event.shiftKey) {
-        body.scrollLeft += event.deltaY;
+      const zoom = () => {
         event.preventDefault();
+        zoomAt(pxPerFrame * (event.deltaY < 0 ? 1.18 : 1 / 1.18), event.clientX);
+      };
+      if (event.ctrlKey || event.metaKey) {
+        zoom();
         return;
       }
-      event.preventDefault();
-      zoomAt(pxPerFrame * (event.deltaY < 0 ? 1.18 : 1 / 1.18), event.clientX);
+      if (event.shiftKey) {
+        event.preventDefault();
+        body.scrollLeft += event.deltaY;
+        return;
+      }
+      const rowsStart = body.getBoundingClientRect().top + 42; // règle 22 + bande 20
+      const overflowing = body.scrollHeight > body.clientHeight + 1;
+      if (overflowing && event.clientY > rowsStart) {
+        event.preventDefault();
+        const step = event.deltaMode === 1 ? 18 : 1;
+        body.scrollTop += event.deltaY * step;
+        return;
+      }
+      zoom();
     };
     body.addEventListener('wheel', onWheel, { passive: false });
     return () => body.removeEventListener('wheel', onWheel);
   }, [pxPerFrame]);
+
+  // l'échange actif reste visible dans la zone des lignes
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || !activeTrajectoryId) return;
+    const line = body.querySelector<HTMLElement>(`[data-traj="${activeTrajectoryId}"]`);
+    if (!line) return;
+    const bodyRect = body.getBoundingClientRect();
+    const rect = line.getBoundingClientRect();
+    const header = 42;
+    const top = rect.top - bodyRect.top + body.scrollTop;
+    const bottom = top + rect.height;
+    if (top < body.scrollTop + header) {
+      body.scrollTop = Math.max(0, top - header);
+    } else if (bottom > body.scrollTop + body.clientHeight) {
+      body.scrollTop = bottom - body.clientHeight;
+    }
+  }, [activeTrajectoryId]);
 
   const frameAt = (clientX: number): number => {
     const body = bodyRef.current;
@@ -254,7 +289,7 @@ export function Timeline() {
             </div>
 
             {sequence?.trajectories.map((traj) => (
-              <div className="tl-line" key={traj.id}>
+              <div className="tl-line" key={traj.id} data-traj={traj.id}>
                 <div
                   className={traj.id === activeTrajectoryId ? 'tl-row active' : 'tl-row'}
                   title={`${traj.label} — ${traj.points.filter((p) => p.kind === 'anchor').length} impact(s)`}
